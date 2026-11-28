@@ -1,56 +1,48 @@
-# LOQ Játék Mód
+# LOQ Game Mode
 
-Windows-alkalmazás, ami egy **Lenovo LOQ (Intel Raptor Lake + RTX 5060 Laptop GPU)** gépet
-egy kattintással játékra állít – és egy kattintással vissza is.
+A Windows app that switches a **Lenovo LOQ (Intel Raptor Lake + RTX 5060 Laptop GPU)** to gaming mode with one click, and back with one click.
 
-Más gépen is elindul, de figyelmeztet, hogy nem arra készült.
+It also starts on other computers, but warns you that it was not made for them.
 
-## Mit állít be
+## What it changes
 
-| Beállítás | Mit csinál | Visszaállítható |
+| Setting | What it does | Reversible |
 |---|---|---|
-| Csúcsteljesítmény energiaséma | „Ultimate Performance” séma (ha nem elérhető: „Nagy teljesítmény”) | igen, az előző séma |
-| Lenovo teljesítmény-mód | A Lenovo GameZone „Performance” módja (ugyanaz, mint az Fn+Q) | igen, az előző mód |
-| Windows Játék mód | A futó játék kap elsőbbséget | igen |
-| Hardveres GPU-ütemezés (HAGS) | Kisebb késleltetés, DLSS 3 képkocka-generáláshoz kell (újraindítás) | igen |
-| Háttérfelvétel (Game DVR) ki | Nincs folyamatos háttér-videófelvétel | igen |
-| Optimalizálás ablakos játékokhoz | Ablakos/keret nélküli módban is gyors megjelenítés, VRR | igen |
-| Egérgyorsítás ki | Egyenletes egérmozgás, pontosabb célzás | igen |
+| Top-performance power plan | "Ultimate Performance" plan (or "High performance" if that is missing) | yes, back to the previous plan |
+| Lenovo performance mode | Lenovo GameZone "Performance" mode (same as Fn+Q) | yes, back to the previous mode |
+| Windows Game Mode | The running game gets priority | yes |
+| Hardware-accelerated GPU scheduling (HAGS) | Lower latency, needed for DLSS 3 frame generation (needs a restart) | yes |
+| Background recording (Game DVR) off | No continuous background video recording | yes |
+| Optimizations for windowed games | Fast presentation and VRR in windowed/borderless mode | yes |
+| Mouse acceleration off | Consistent mouse movement, more precise aiming | yes |
 
-Ezen felül:
+Also:
 
-- **Játék hozzáadása (NVIDIA GPU):** a kiválasztott `.exe` mindig az RTX 5060-on fut, nem az Intel
-  integrált GPU-n (Windows grafikus beállítás: „Nagy teljesítmény”).
-- **Gépinformáció:** modell, processzor, memória, GPU-k és a pontos NVIDIA driververzió.
-- **Driverek:** gyors link az NVIDIA App és a Lenovo támogatási oldal letöltéséhez.
+- **Add a game (NVIDIA GPU):** the chosen `.exe` always runs on the RTX 5060, not on the Intel integrated GPU (Windows graphics setting "High performance").
+- **System info:** model, CPU, memory, GPUs and the exact NVIDIA driver version.
+- **Drivers:** quick links to download the NVIDIA App and to the Lenovo support page.
 
-Minden módosítás előtti értéket a `C:\ProgramData\LoqJatekMod\mentes.json` őriz meg; a
-**Minden visszaállítása** gomb ebből állít vissza. Ha egy visszaállítás nem sikerül, a mentett
-érték megmarad, és később újra lehet próbálni. **Eltávolításkor a telepítő először mindent
-visszaállít**, csak utána törli a mentést.
+Every original value is saved in `C:\ProgramData\LoqJatekMod\mentes.json` before a change; the **Restore everything** button restores from it. If a restore fails, the saved value stays and you can try again later. **On uninstall the installer restores everything first**, and only then deletes the backup.
 
-A felhasználói beállítások (Játék mód, Game DVR, egér, játékonkénti GPU) a bejelentkezett
-fiókra vonatkoznak. Ha a UAC-ablakban **másik** rendszergazda-fiók adatait adod meg, ezek annak
-a fióknak a beállításai lesznek – ezért a saját, rendszergazdai jogú fiókodból futtasd.
+The per-user settings (Game Mode, Game DVR, mouse, per-game GPU) apply to the signed-in account. If you enter **another** administrator account in the UAC prompt, they are set for that account instead, so run it from your own account with admin rights.
 
-Tudatosan **nem** nyúl hozzá: Windows Defender, memóriaintegritás (VBS), szolgáltatások
-letiltása, telemetria – ezek biztonsági vagy stabilitási kockázattal járnak.
+On purpose it does **not** touch Windows Defender, memory integrity (VBS), disabling services or telemetry, because those carry security or stability risks.
 
-## Telepítés
+## Install
 
-A [Releases](https://github.com/Botirocky/loq-jatek-mod/releases) oldalról töltsd le a
-`LoqJatekMod-<verzió>-telepito.exe` fájlt, és futtasd. Rendszergazdai jog kell (registry,
-energiaséma, Lenovo WMI). A program önálló, .NET-et nem kell külön telepíteni.
+Download `LoqJatekMod-<version>-telepito.exe` from the [Releases](https://github.com/Botirocky/loq-jatek-mod/releases) page and run it. It needs admin rights (registry, power plan, Lenovo WMI). The app is self-contained; you do not need to install .NET.
 
-## Fordítás
+## Build
 
 ```
 dotnet publish src/LoqJatekMod -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
 "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\LoqJatekMod.iss
 ```
 
-A GitHub Actions minden `v*` tagre lefordítja és kiadja a telepítőt.
+GitHub Actions builds and releases the installer for every `v*` tag.
 
-## Licenc
+The user interface is in Hungarian.
+
+## License
 
 MIT
